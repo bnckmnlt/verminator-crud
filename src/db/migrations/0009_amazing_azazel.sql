@@ -1,0 +1,1 @@
+CREATE INDEX "food_waste_schedule_idx" ON "food_waste" USING btree ("food_waste_schedule_id");

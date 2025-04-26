@@ -1,0 +1,2 @@
+ALTER TABLE "status_records" DROP CONSTRAINT "status_records_status_unique";--> statement-breakpoint
+CREATE UNIQUE INDEX "unique_status_per_schedule" ON "status_records" USING btree ("status_schedule_id","status");

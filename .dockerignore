@@ -1,0 +1,13 @@
+# git
+.git
+
+# docker
+*Dockerfile*
+*docker-compose*
+
+# node files
+node_modules
+
+# environment vars
+.env
+.dev.vars

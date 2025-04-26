@@ -1,0 +1,1 @@
+ALTER TABLE "status_records" ADD COLUMN "is_completed" boolean DEFAULT false NOT NULL;

@@ -1,0 +1,2 @@
+ALTER TABLE "food_waste" ADD COLUMN "food_waste_schedule_id" integer NOT NULL;--> statement-breakpoint
+ALTER TABLE "food_waste" ADD CONSTRAINT "food_waste_food_waste_schedule_id_compost_schedule_id_fk" FOREIGN KEY ("food_waste_schedule_id") REFERENCES "public"."compost_schedule"("id") ON DELETE no action ON UPDATE no action;

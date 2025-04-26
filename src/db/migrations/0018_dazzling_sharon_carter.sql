@@ -1,0 +1,1 @@
+ALTER TABLE "reading_log" ALTER COLUMN "event_message" SET NOT NULL;

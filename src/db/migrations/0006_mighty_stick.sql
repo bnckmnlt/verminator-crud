@@ -1,0 +1,1 @@
+ALTER TABLE "status_records" ADD CONSTRAINT "status_records_status_unique" UNIQUE("status");

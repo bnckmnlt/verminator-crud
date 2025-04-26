@@ -1,0 +1,2 @@
+DROP INDEX "sensor_schedule_id_idx";--> statement-breakpoint
+ALTER TABLE "sensor_readings" ADD CONSTRAINT "sensor_readings_sensor_schedule_id_compost_schedule_id_fk" FOREIGN KEY ("sensor_schedule_id") REFERENCES "public"."compost_schedule"("id") ON DELETE no action ON UPDATE no action;

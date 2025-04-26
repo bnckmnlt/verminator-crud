@@ -1,0 +1,1 @@
+ALTER TYPE "public"."log_severity" ADD VALUE 'log';
