@@ -4,8 +4,6 @@
 
 A production-ready REST API backend for an automated vermicomposting system. Built on **Cloudflare Workers** using **Hono**, **Drizzle ORM**, **Supabase (PostgreSQL)**, and powered by **OpenRouter API** for AI-generated compost summaries.
 
----
-
 ## Tech Stack
 
 | Tool                                                                                                                 | Purpose                                 |
@@ -19,8 +17,6 @@ A production-ready REST API backend for an automated vermicomposting system. Bui
 | [OpenRouter API](https://openrouter.ai/)                                                                             | AI-generated compost schedule summaries |
 | [Pino](https://getpino.io/) + `hono-pino`                                                                            | Structured request logging              |
 | [Wrangler](https://developers.cloudflare.com/workers/wrangler/)                                                      | Cloudflare CLI & dev server             |
-
----
 
 ## Project Structure
 
@@ -50,8 +46,6 @@ verminator-crud-api/
 ├── .dev.vars                  # Local secrets (never commit)
 └── package.json
 ```
-
----
 
 ## Getting Started
 
@@ -112,8 +106,6 @@ bun run dev
 Access the API at `http://localhost:8787`
 Access interactive API docs at `http://localhost:8787/reference`
 
----
-
 ## API Routes
 
 | Method | Path                | Description               |
@@ -140,8 +132,6 @@ Access interactive API docs at `http://localhost:8787/reference`
 | GET    | `/reference`        | Scalar API docs UI        |
 | GET    | `/doc`              | Raw OpenAPI JSON spec     |
 
----
-
 ## Drizzle + Supabase Setup
 
 This project uses the **`postgres` driver** (not `@supabase/supabase-js`) with Drizzle ORM for direct SQL access, which is better suited for Cloudflare Workers' edge environment.
@@ -158,15 +148,11 @@ export const db = drizzle(client);
 
 The `@supabase/supabase-js` client is used separately only where Supabase Storage or Auth features are needed (e.g., uploading `file_path` assets for food waste or worm activity images).
 
----
-
 ## Deploy
 
 ```bash
 bun run deploy
 ```
-
----
 
 ## Linting
 
@@ -175,13 +161,9 @@ bun run lint
 bun run lint:fix
 ```
 
----
-
 ## API Documentation
 
 Once running, visit `/reference` for the full interactive **Scalar** API reference powered by the OpenAPI spec auto-generated via `@hono/zod-openapi`.
-
----
 
 ## License
 
