@@ -1,0 +1,90 @@
+services:
+  hono:
+    image: bnckmnlt/verminator:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
+    secrets:
+      - source: dev_vars
+        target: /run/secrets/.dev.vars
+      - source: env_vars
+        target: /run/secrets/.env
+    volumes:
+      - .:/app
+      - /app/node_modules
+      - ./config-dev.yaml:/config-dev.yaml
+    configs:
+      - source: dev-config
+        target: /config-dev-v2.yaml
+    networks:
+      - private
+      - public
+    depends_on:
+      - postgres
+    healthcheck:
+      test: [CMD, curl, -f, "http://localhost:8787/doc"]
+      interval: 5s
+      retries: 5
+      start_period: 15s
+      timeout: 5s
+
+  postgres:
+    image: postgres:latest
+    ports:
+      - 5432:5432
+    environment:
+      POSTGRES_DB: verminator
+      POSTGRES_PASSWORD: /run/secrets/db_password
+    secrets:
+      - db_password
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    networks:
+      - private
+    healthcheck:
+      test: [CMD-SHELL, pg_isready -h localhost -U postgres -d $$POSTGRES_DB]
+      interval: 1s
+      timeout: 5s
+      retries: 10
+
+  nginx:
+    image: nginx:latest
+    ports:
+      - 8787:8787
+      - 443:443
+    configs:
+      - source: nginx-config
+        target: /etc/nginx/nginx.conf
+    networks:
+      - public
+    depends_on:
+      hono:
+        condition: service_healthy
+        restart: true
+
+secrets:
+  dev_vars:
+    file: ./.dev.vars
+  env_vars:
+    file: ./.env
+  db_password:
+    file: ./db_password.txt
+
+volumes:
+  server-data:
+  postgres-data:
+
+configs:
+  dev-config:
+    file: ./config-dev.yaml
+  nginx-config:
+    file: ./nginx.conf
+
+networks:
+  public:
+  private:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.0.0.0/19
+          gateway: 10.0.0.1

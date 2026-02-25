@@ -9,23 +9,25 @@ import {
   timestamp,
   varchar,
 } from "drizzle-orm/pg-core";
-import { createInsertSchema, createSelectSchema } from "drizzle-zod";
+import { createInsertSchema, createSelectSchema, createUpdateSchema } from "drizzle-zod";
 
 import compostSchedule from "./compost-schedule";
 
-export const foodWasteStatus = pgEnum("food_waste_status", ["valid", "invalid"]);
+export const foodWasteStatus = pgEnum("food_waste_status", ["valid", "invalid", "controlled"]);
 
 export const foodWasteClassname = pgEnum("food_waste_classname", [
-  "invalid_citrus",
-  "invalid_dairy",
-  "invalid_foreign",
-  "invalid_meat",
-  "invalid_oily",
-  "valid_foreign",
-  "valid_fruit",
-  "valid_grain",
-  "valid_leaves",
-  "valid_vegetable",
+  "fruit_waste",
+  "vegetable_waste",
+  "leaves_dry_material",
+  "paper_cardboard",
+  "eggshells_coffee_grounds",
+  "onion_garlic",
+  "grains_and_bread",
+  "spicy_material",
+  "citrus_peels",
+  "meat_dairy",
+  "foreign_material",
+  "medical_waste",
 ]);
 
 const foodWaste = pgTable("food_waste", {
@@ -35,11 +37,11 @@ const foodWaste = pgTable("food_waste", {
   materialStatus: foodWasteStatus("material_status").notNull(),
   confidence: doublePrecision("confidence").notNull(),
   classname: foodWasteClassname("classname").notNull(),
-  createdAt: timestamp("created_at", { mode: "string" }).notNull().defaultNow(),
+  createdAt: timestamp("created_at", { mode: "string", precision: 3, withTimezone: true }).notNull().defaultNow(),
 }, table => [
-  index("food_waste_schedule_idx").on(table.foodWasteScheduleId),
-  index("food_waste_status_idx").on(table.materialStatus),
-  index("food_waste_classname_idx").on(table.classname),
+  index("food_schedule_id_idx").on(table.foodWasteScheduleId),
+  index("status_idx").on(table.materialStatus),
+  index("classname_idx").on(table.classname),
 ]);
 
 export const foodWasteRelations = relations(foodWaste, ({ one }) => ({
@@ -54,7 +56,6 @@ export const selectFoodWasteSchema = createSelectSchema(foodWaste);
 export const insertFoodWasteSchema = createInsertSchema(foodWaste)
   .required({
     foodWasteScheduleId: true,
-    filePath: true,
     materialStatus: true,
     confidence: true,
     classname: true,
@@ -64,6 +65,12 @@ export const insertFoodWasteSchema = createInsertSchema(foodWaste)
     createdAt: true,
   });
 
-export const patchFoodWasteSchema = insertFoodWasteSchema.partial();
+export const patchFoodWasteSchema = createUpdateSchema(foodWaste)
+  .pick({
+    filePath: true,
+    materialStatus: true,
+    confidence: true,
+    classname: true,
+  });
 
 export default foodWaste;

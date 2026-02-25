@@ -1,0 +1,1 @@
+ALTER TYPE "public"."food_waste_classname" ADD VALUE 'foreign';

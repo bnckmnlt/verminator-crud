@@ -1,11 +1,7 @@
-FROM node:22
-
+FROM node:alpine3.22
+RUN apk --no-cache add curl
 WORKDIR /app
-
-COPY package*.json package-lock.json ./
-
+COPY package*.json ./
 RUN npm install
-
-COPY . .
-
+COPY * .
 CMD ["npm", "run", "dev:docker"]

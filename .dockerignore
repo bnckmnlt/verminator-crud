@@ -11,3 +11,4 @@ node_modules
 # environment vars
 .env
 .dev.vars
+.vscode

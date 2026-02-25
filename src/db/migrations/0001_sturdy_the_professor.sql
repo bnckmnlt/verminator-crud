@@ -1,0 +1,1 @@
+CREATE TYPE "public"."activity_level_enum" AS ENUM('low', 'moderate', 'high');

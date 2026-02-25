@@ -1,3 +1,5 @@
+import { sql } from "drizzle-orm";
+
 import type { AppRouteHandler } from "@/lib/types";
 
 import { createDb } from "@/db";
@@ -15,6 +17,14 @@ export const list: AppRouteHandler<ListRoute> = async (c) => {
 
 export const create: AppRouteHandler<CreateRoute> = async (c) => {
   const { db } = createDb(c.env);
+
+  await db.execute(sql`
+        SELECT setval(
+          pg_get_serial_sequence('reading_log', 'id'),
+          (SELECT MAX(id) FROM reading_log)
+        );
+      `);
+
   const log = c.req.valid("json");
 
   const [inserted] = await db.insert(readingLog).values(log).returning();

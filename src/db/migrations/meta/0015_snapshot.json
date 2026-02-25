@@ -1,6 +1,6 @@
 {
-  "id": "2941f210-4e91-4d00-8121-5412b0906955",
-  "prevId": "8cc12f77-9e3c-4a9c-bf38-24e8ca6305b4",
+  "id": "d4395d41-4c16-4951-bd47-c53a5559786a",
+  "prevId": "7e40972a-a707-4481-ad9f-0f1e07ea21e3",
   "version": "7",
   "dialect": "postgresql",
   "tables": {
@@ -38,6 +38,12 @@
           "primaryKey": false,
           "notNull": true,
           "default": false
+        },
+        "date_released": {
+          "name": "date_released",
+          "type": "timestamp(3) with time zone",
+          "primaryKey": false,
+          "notNull": false
         },
         "created_at": {
           "name": "created_at",
@@ -106,7 +112,7 @@
           "name": "food_waste_schedule_id",
           "type": "integer",
           "primaryKey": false,
-          "notNull": true
+          "notNull": false
         },
         "file_path": {
           "name": "file_path",
@@ -136,15 +142,15 @@
         },
         "created_at": {
           "name": "created_at",
-          "type": "timestamp",
+          "type": "timestamp(3) with time zone",
           "primaryKey": false,
           "notNull": true,
           "default": "now()"
         }
       },
       "indexes": {
-        "food_waste_schedule_idx": {
-          "name": "food_waste_schedule_idx",
+        "food_schedule_id_idx": {
+          "name": "food_schedule_id_idx",
           "columns": [
             {
               "expression": "food_waste_schedule_id",
@@ -158,8 +164,8 @@
           "method": "btree",
           "with": {}
         },
-        "food_waste_status_idx": {
-          "name": "food_waste_status_idx",
+        "status_idx": {
+          "name": "status_idx",
           "columns": [
             {
               "expression": "material_status",
@@ -173,8 +179,8 @@
           "method": "btree",
           "with": {}
         },
-        "food_waste_classname_idx": {
-          "name": "food_waste_classname_idx",
+        "classname_idx": {
+          "name": "classname_idx",
           "columns": [
             {
               "expression": "classname",
@@ -189,21 +195,7 @@
           "with": {}
         }
       },
-      "foreignKeys": {
-        "food_waste_food_waste_schedule_id_compost_schedule_id_fk": {
-          "name": "food_waste_food_waste_schedule_id_compost_schedule_id_fk",
-          "tableFrom": "food_waste",
-          "tableTo": "compost_schedule",
-          "columnsFrom": [
-            "food_waste_schedule_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "no action",
-          "onUpdate": "no action"
-        }
-      },
+      "foreignKeys": {},
       "compositePrimaryKeys": {},
       "uniqueConstraints": {
         "food_waste_file_path_unique": {
@@ -218,6 +210,100 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
+    "public.notification": {
+      "name": "notification",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "schedule_id": {
+          "name": "schedule_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "notification_type": {
+          "name": "notification_type",
+          "type": "notification_type",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "subject": {
+          "name": "subject",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "description": {
+          "name": "description",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "path": {
+          "name": "path",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "read": {
+          "name": "read",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false,
+          "default": false
+        },
+        "removed": {
+          "name": "removed",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false,
+          "default": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp(3) with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp(3) with time zone",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "schedule_id_idx": {
+          "name": "schedule_id_idx",
+          "columns": [
+            {
+              "expression": "schedule_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
     "public.reading_log": {
       "name": "reading_log",
       "schema": "",
@@ -228,8 +314,8 @@
           "primaryKey": true,
           "notNull": true
         },
-        "event_severity": {
-          "name": "event_severity",
+        "log_severity": {
+          "name": "log_severity",
           "type": "log_severity",
           "typeSchema": "public",
           "primaryKey": false,
@@ -239,7 +325,7 @@
           "name": "event_message",
           "type": "text",
           "primaryKey": false,
-          "notNull": false
+          "notNull": true
         },
         "created_at": {
           "name": "created_at",
@@ -271,7 +357,7 @@
           "name": "sensor_schedule_id",
           "type": "integer",
           "primaryKey": false,
-          "notNull": true
+          "notNull": false
         },
         "layer": {
           "name": "layer",
@@ -295,6 +381,21 @@
         }
       },
       "indexes": {
+        "sensor_schedule_id_idx": {
+          "name": "sensor_schedule_id_idx",
+          "columns": [
+            {
+              "expression": "sensor_schedule_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
         "layer_idx": {
           "name": "layer_idx",
           "columns": [
@@ -314,7 +415,7 @@
           "name": "created_at_idx",
           "columns": [
             {
-              "expression": "layer",
+              "expression": "created_at",
               "isExpression": false,
               "asc": true,
               "nulls": "last"
@@ -326,21 +427,7 @@
           "with": {}
         }
       },
-      "foreignKeys": {
-        "sensor_readings_sensor_schedule_id_compost_schedule_id_fk": {
-          "name": "sensor_readings_sensor_schedule_id_compost_schedule_id_fk",
-          "tableFrom": "sensor_readings",
-          "tableTo": "compost_schedule",
-          "columnsFrom": [
-            "sensor_schedule_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "no action",
-          "onUpdate": "no action"
-        }
-      },
+      "foreignKeys": {},
       "compositePrimaryKeys": {},
       "uniqueConstraints": {},
       "policies": {},
@@ -395,7 +482,8 @@
           "name": "updated_at",
           "type": "timestamp(3) with time zone",
           "primaryKey": false,
-          "notNull": false
+          "notNull": false,
+          "default": "now()"
         }
       },
       "indexes": {
@@ -441,23 +529,134 @@
       "policies": {},
       "checkConstraints": {},
       "isRLSEnabled": false
+    },
+    "public.worm_activity": {
+      "name": "worm_activity",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "worm_schedule_id": {
+          "name": "worm_schedule_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "avg_temp": {
+          "name": "avg_temp",
+          "type": "double precision",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "min_temp": {
+          "name": "min_temp",
+          "type": "double precision",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "max_temp": {
+          "name": "max_temp",
+          "type": "double precision",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "thermal_spread": {
+          "name": "thermal_spread",
+          "type": "double precision",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "activity_level": {
+          "name": "activity_level",
+          "type": "activity_level_enum",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "hotspot": {
+          "name": "hotspot",
+          "type": "point",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "zones": {
+          "name": "zones",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp(3) with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "worm_schedule_id_idx": {
+          "name": "worm_schedule_id_idx",
+          "columns": [
+            {
+              "expression": "worm_schedule_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "activity_level_idx": {
+          "name": "activity_level_idx",
+          "columns": [
+            {
+              "expression": "activity_level",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
     }
   },
   "enums": {
+    "public.activity_level_enum": {
+      "name": "activity_level_enum",
+      "schema": "public",
+      "values": [
+        "low",
+        "moderate",
+        "high"
+      ]
+    },
     "public.food_waste_classname": {
       "name": "food_waste_classname",
       "schema": "public",
       "values": [
-        "invalid_citrus",
-        "invalid_dairy",
-        "invalid_foreign",
-        "invalid_meat",
-        "invalid_oily",
-        "valid_foreign",
-        "valid_fruit",
-        "valid_grain",
-        "valid_leaves",
-        "valid_vegetable"
+        "fruit",
+        "vegetable",
+        "grains",
+        "citrus",
+        "meat",
+        "foreign"
       ]
     },
     "public.food_waste_status": {
@@ -481,9 +680,21 @@
       "name": "log_severity",
       "schema": "public",
       "values": [
-        "warning",
+        "warn",
         "info",
-        "error"
+        "error",
+        "fatal"
+      ]
+    },
+    "public.notification_type": {
+      "name": "notification_type",
+      "schema": "public",
+      "values": [
+        "completion",
+        "added",
+        "feeding",
+        "error",
+        "activity"
       ]
     },
     "public.schedule_status": {
@@ -491,7 +702,7 @@
       "schema": "public",
       "values": [
         "initial",
-        "processing",
+        "active",
         "ready",
         "released"
       ]

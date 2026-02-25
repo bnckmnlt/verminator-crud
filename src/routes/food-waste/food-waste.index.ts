@@ -5,6 +5,7 @@ import * as routes from "./food-waste.routes";
 
 export const router = createRouter()
   .openapi(routes.list, handlers.list)
+  .openapi(routes.listById, handlers.listById)
   .openapi(routes.selectOne, handlers.selectOne)
   .openapi(routes.create, handlers.create)
   .openapi(routes.patch, handlers.patch)

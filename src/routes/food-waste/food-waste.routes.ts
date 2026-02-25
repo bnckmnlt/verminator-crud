@@ -20,6 +20,25 @@ export const list = createRoute({
   },
 });
 
+export const listById = createRoute({
+  tags,
+  path: "/food-waste/schedule/{id}",
+  method: "get",
+  request: {
+    params: IdParamsSchema,
+  },
+  responses: {
+    [HttpStatusCodes.OK]: jsonContent(
+      z.array(selectFoodWasteSchema),
+      "The list of food waste data by schedule id",
+    ),
+    [HttpStatusCodes.UNPROCESSABLE_ENTITY]: jsonContent(
+      createErrorSchema(IdParamsSchema),
+      "The validation error(s)",
+    ),
+  },
+});
+
 export const selectOne = createRoute({
   tags,
   path: "/food-waste/{id}",
@@ -48,10 +67,23 @@ export const create = createRoute({
   path: "/food-waste",
   method: "post",
   request: {
-    body: jsonContentRequired(
-      insertFoodWasteSchema,
-      "The food waste data to create",
-    ),
+    body: {
+      content: {
+        "multipart/form-data": {
+          schema: z.object({
+            file: z
+              .instanceof(File)
+              .refine(file => file.size > 0, {
+                message: "Uploaded file must not be empty.",
+              }),
+            foodWasteScheduleId: z.coerce.number().int().positive(),
+            materialStatus: z.enum(["valid", "invalid", "controlled"]),
+            confidence: z.coerce.number(),
+            classname: z.enum(["fruit_waste", "vegetable_waste", "leaves_dry_material", "paper_cardboard", "eggshells_coffee_grounds", "onion_garlic", "grains_and_bread", "spicy_material", "citrus_peels", "meat_dairy", "foreign_material", "medical_waste"]),
+          }),
+        },
+      },
+    },
   },
   responses: {
     [HttpStatusCodes.OK]: jsonContent(
@@ -61,6 +93,10 @@ export const create = createRoute({
     [HttpStatusCodes.UNPROCESSABLE_ENTITY]: jsonContent(
       createErrorSchema(insertFoodWasteSchema),
       "The validation error(s)",
+    ),
+    [HttpStatusCodes.INTERNAL_SERVER_ERROR]: jsonContent(
+      createErrorSchema(insertFoodWasteSchema),
+      "Internal server error",
     ),
   },
 });
@@ -116,6 +152,7 @@ export const remove = createRoute({
 });
 
 export type ListRoute = typeof list;
+export type ListByIdRoute = typeof listById;
 export type CreateRoute = typeof create;
 export type SelectOneRoute = typeof selectOne;
 export type PatchRoute = typeof patch;

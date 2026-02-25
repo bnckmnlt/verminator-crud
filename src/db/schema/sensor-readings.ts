@@ -8,7 +8,7 @@ export const layerType = pgEnum("layer_type", ["bedding", "compost", "fluid"]);
 
 export const sensorReadings = pgTable("sensor_readings", {
   id: serial("id").primaryKey(),
-  sensorScheduleId: integer("sensor_schedule_id"),
+  sensorScheduleId: integer("sensor_schedule_id").references(() => compostSchedule.id).notNull(),
   layer: layerType("layer").notNull(),
   readings: jsonb("readings").notNull(),
   createdAt: timestamp("created_at", {

@@ -1,0 +1,1 @@
+ALTER TABLE "notification" ADD COLUMN "subject" varchar(255) NOT NULL;

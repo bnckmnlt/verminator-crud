@@ -11,6 +11,11 @@ const compostSchedule = pgTable("compost_schedule", {
   compostProduced: varchar("compost_produced", { length: 255 }),
   juiceProduced: varchar("juice_produced", { length: 255 }),
   isCompleted: boolean("is_completed").default(false).notNull(),
+  dateReleased: timestamp("date_released", {
+    mode: "string",
+    precision: 3,
+    withTimezone: true,
+  }),
   createdAt: timestamp("created_at", {
     mode: "string",
     precision: 3,
@@ -35,21 +40,25 @@ export const selectCompostScheduleSchema = createSelectSchema(compostSchedule);
 
 export const insertCompostScheduleSchema = createInsertSchema(compostSchedule, {
   scheduleName: schema => schema.min(6).max(255),
-}).required({
-  scheduleName: true,
-}).omit({
-  id: true,
-  isCompleted: true,
-  createdAt: true,
-  updatedAt: true,
-});
+})
+  .required({
+    scheduleName: true,
+  })
+  .omit({
+    id: true,
+    isCompleted: true,
+    createdAt: true,
+    updatedAt: true,
+  });
 
-export const patchCompostScheduleSchema = createUpdateSchema(compostSchedule).pick({
-  scheduleName: true,
-  compostProduced: true,
-  juiceProduced: true,
-  isCompleted: true,
-});
+export const patchCompostScheduleSchema = createUpdateSchema(compostSchedule)
+  .pick({
+    scheduleName: true,
+    compostProduced: true,
+    juiceProduced: true,
+    isCompleted: true,
+    dateReleased: true,
+  });
 
 export const compostScheduleView = pgView("compost_schedule_view").as(qb => qb.select().from(compostSchedule).fullJoin(statusRecords, eq(statusRecords.statusScheduleId, compostSchedule.id)));
 

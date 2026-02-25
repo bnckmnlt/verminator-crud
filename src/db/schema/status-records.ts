@@ -4,7 +4,7 @@ import { createInsertSchema, createSelectSchema, createUpdateSchema } from "driz
 
 import compostSchedule from "./compost-schedule";
 
-export const scheduleStatus = pgEnum("schedule_status", ["initial", "processing", "ready", "released"]);
+export const scheduleStatus = pgEnum("schedule_status", ["initial", "active", "ready", "released"]);
 
 const statusRecord = pgTable("status_records", {
   id: serial("id").primaryKey(),
@@ -21,7 +21,9 @@ const statusRecord = pgTable("status_records", {
     mode: "string",
     precision: 3,
     withTimezone: true,
-  }).$onUpdateFn(() => new Date().toISOString()),
+  })
+    .$onUpdateFn(() => new Date().toISOString())
+    .defaultNow(),
 }, table => [
   uniqueIndex("unique_status_per_schedule").on(table.statusScheduleId, table.status),
 ]);
@@ -39,10 +41,10 @@ export const insertStatusRecordSchema = createInsertSchema(statusRecord)
   .required({
     statusScheduleId: true,
     status: true,
+    isCompleted: true,
   })
   .omit({
     id: true,
-    isCompleted: true,
     createdAt: true,
     updatedAt: true,
   });

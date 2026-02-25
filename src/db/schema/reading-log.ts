@@ -1,11 +1,11 @@
 import { pgEnum, pgTable, serial, text, timestamp } from "drizzle-orm/pg-core";
 import { createInsertSchema, createSelectSchema, createUpdateSchema } from "drizzle-zod";
 
-export const logSeverity = pgEnum("log_severity", ["warning", "info", "error", "log"]);
+export const logSeverity = pgEnum("log_severity", ["warn", "info", "error", "fatal"]);
 
 const readingLog = pgTable("reading_log", {
   id: serial("id").primaryKey(),
-  eventSeverity: logSeverity("event_severity"),
+  eventSeverity: logSeverity("log_severity"),
   eventMessage: text("event_message").notNull(),
   createdAt: timestamp("created_at", {
     mode: "string",

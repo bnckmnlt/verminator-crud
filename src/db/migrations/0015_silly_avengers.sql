@@ -1,0 +1,1 @@
+CREATE INDEX "schedule_id_idx" ON "notification" USING btree ("schedule_id");

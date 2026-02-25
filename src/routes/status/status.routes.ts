@@ -10,8 +10,8 @@ const tags = ["Status Records"];
 
 export const list = createRoute({
   tags,
-  path: "/status",
   method: "get",
+  path: "/status",
   responses: {
     [HttpStatusCodes.OK]: jsonContent(
       z.array(selectStatusRecordSchema),
@@ -22,8 +22,8 @@ export const list = createRoute({
 
 export const selectOne = createRoute({
   tags,
-  path: "/status/{id}",
   method: "get",
+  path: "/status/{id}",
   request: {
     params: IdParamsSchema,
   },
@@ -37,7 +37,7 @@ export const selectOne = createRoute({
       "Status record not found",
     ),
     [HttpStatusCodes.UNPROCESSABLE_ENTITY]: jsonContent(
-      createErrorSchema(insertStatusRecordSchema),
+      createErrorSchema(IdParamsSchema),
       "The validation error(s)",
     ),
   },
@@ -45,8 +45,8 @@ export const selectOne = createRoute({
 
 export const selectByStatusScheduleId = createRoute({
   tags,
-  path: "/status/sensor-schedule/{id}",
   method: "get",
+  path: "/status/sensor-schedule/{id}",
   request: {
     params: IdParamsSchema,
   },
@@ -68,8 +68,8 @@ export const selectByStatusScheduleId = createRoute({
 
 export const create = createRoute({
   tags,
-  path: "/status",
   method: "post",
+  path: "/status",
   request: {
     body: jsonContentRequired(
       insertStatusRecordSchema,
@@ -90,8 +90,8 @@ export const create = createRoute({
 
 export const patch = createRoute({
   tags,
-  path: "/status/{id}",
   method: "patch",
+  path: "/status/{id}",
   request: {
     params: IdParamsSchema,
     body: jsonContentRequired(
@@ -109,7 +109,7 @@ export const patch = createRoute({
       "Status record not found",
     ),
     [HttpStatusCodes.UNPROCESSABLE_ENTITY]: jsonContent(
-      createErrorSchema(insertStatusRecordSchema),
+      createErrorSchema(patchStatusRecordSchema),
       "The validation error(s)",
     ),
 
@@ -118,8 +118,8 @@ export const patch = createRoute({
 
 export const remove = createRoute({
   tags,
-  path: "/status/{id}",
   method: "delete",
+  path: "/status/{id}",
   request: {
     params: IdParamsSchema,
   },

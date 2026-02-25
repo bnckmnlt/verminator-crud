@@ -6,16 +6,11 @@
     "lib": [
       "ESNext"
     ],
-    "baseUrl": "./",
     "module": "ESNext",
     "moduleResolution": "Bundler",
     "paths": {
-      "@/*": [
-        "./src/*"
-      ],
-      "$/*": [
-        "./*"
-      ]
+      "@/*": ["./src/*"],
+      "$/*": ["./*"]
     },
     "types": [
       "@cloudflare/workers-types/2023-07-01"

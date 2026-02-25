@@ -1,4 +1,4 @@
-import { eq } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
 
 import type { AppRouteHandler } from "@/lib/types";
 
@@ -53,6 +53,14 @@ export const selectByStatusScheduleId: AppRouteHandler<selectByStatusScheduleIdR
 
 export const create: AppRouteHandler<CreateRoute> = async (c) => {
   const { db } = createDb(c.env);
+
+  await db.execute(sql`
+        SELECT setval(
+          pg_get_serial_sequence('status_records', 'id'),
+          (SELECT MAX(id) FROM status_records)
+        );
+      `);
+
   const record = c.req.valid("json");
   const [inserted] = await db.insert(statusRecord).values(record).returning();
 
