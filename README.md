@@ -2,7 +2,7 @@
 
 > Automated Vermicomposting System — Backend Service
 
-A production-ready REST API backend for an automated vermicomposting management system. Built on **Cloudflare Workers** using **Hono**, **Drizzle ORM**, **Supabase (PostgreSQL)**, and powered by **OpenAI** for AI-generated compost summaries.
+A production-ready REST API backend for an automated vermicomposting system. Built on **Cloudflare Workers** using **Hono**, **Drizzle ORM**, **Supabase (PostgreSQL)**, and powered by **OpenRouter API** for AI-generated compost summaries.
 
 ---
 
@@ -82,7 +82,7 @@ For production, set these as [Cloudflare Worker Secrets](https://developers.clou
 
 ```bash
 wrangler secret put DATABASE_URL
-wrangler secret put OPENAI_API_KEY
+wrangler secret put OPENROUTER_API_KEY
 ```
 
 ### 3. Configure `wrangler.toml`
@@ -142,7 +142,7 @@ Access interactive API docs at `http://localhost:8787/reference`
 
 ---
 
-## 🔌 Drizzle + Supabase Setup
+## Drizzle + Supabase Setup
 
 This project uses the **`postgres` driver** (not `@supabase/supabase-js`) with Drizzle ORM for direct SQL access, which is better suited for Cloudflare Workers' edge environment.
 
@@ -168,7 +168,7 @@ bun run deploy
 
 ---
 
-## 🧹 Linting
+## Linting
 
 ```bash
 bun run lint
